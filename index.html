@@ -133,7 +133,7 @@ a{color:var(--acc)}
 </style>
 <div id="pgSim">
 <main class="wrap">
-  <div class="mrow"><div class="modeNote" id="modeNote"></div><span id="rngWrap" hidden><span class="lbl">Evidence</span> <span class="seg" role="group" aria-label="Evidence range" id="rngSeg"><button type="button" data-r="l">Low</button><button type="button" data-r="c">Central</button><button type="button" data-r="h">High</button></span></span></div>
+  <div class="mrow"><div class="modeNote" id="modeNote"></div><span id="rngWrap" hidden><span class="lbl">How well reforms work</span> <span class="seg" role="group" aria-label="How well reforms work" id="rngSeg"><button type="button" data-r="l" title="Uses the cautious end of the research: reforms work, but less than hoped.">Cautious</button><button type="button" data-r="c" title="Uses the middle, most likely estimate from the research.">Most likely</button><button type="button" data-r="h" title="Uses the optimistic end of the research: reforms work as well as the strongest studies suggest.">Optimistic</button></span></span></div>
   <section class="dash" aria-label="Results">
     <div class="ch" id="ch0"></div>
     <div class="ch" id="ch1"></div>
@@ -141,6 +141,7 @@ a{color:var(--acc)}
       <div class="bpair">
         <div class="bk"><div class="bn b1" id="bigNow">6.8<small>%</small></div><div class="bl" id="bigNowL">GDP growth<br>this year, 2026-27</div></div>
         <div class="bk"><div class="bn" id="bigNum">6.0<small>%</small></div><div class="bl" id="bigL">Average GDP growth<br>2026–2047</div></div>
+        <div class="bk"><div class="bn" id="bigGdp">$13.5<small>T</small></div><div class="bl" id="bigGdpL">Size of the economy<br>in 2047</div></div>
       </div>
       <div class="bs" id="bigSub">Status quo <b>6.0%</b></div>
       <div class="mbox" id="modeBox"></div>
@@ -219,7 +220,7 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
   <h2 style="margin-top:26px">Growth gained against budget cost</h2>
   <ul class="pts"><li>Each dot is a reform you changed.</li><li>Reforms high and to the left add the most growth for the least money.</li><li>Click a dot, or a lever name above, to go back to its slider.</li></ul>
   <svg id="scat" role="img" aria-label="Scatter chart of growth added against budget cost for each changed reform"></svg>
-  <div id="sensBox" hidden><h2 style="margin-top:26px">How sure are these effects?</h2><ul class="pts"><li>Each bar shows the range of a reform’s growth effect, from the low to the high evidence.</li><li>Longer bars mean more uncertainty.</li></ul><div id="sensRows"></div></div>
+  <div id="sensBox" hidden><h2 style="margin-top:26px">How sure are these effects?</h2><ul class="pts"><li>Each bar shows the range of a reform’s growth effect, from the cautious to the optimistic estimate.</li><li>Longer bars mean more uncertainty.</li></ul><div id="sensRows"></div></div>
   <h2 style="margin-top:26px">Take the numbers with you</h2>
   <ul class="pts"><li>Copy the yearly results for your scenario and the status quo, ready to paste into a spreadsheet.</li></ul>
   <p><button type="button" class="btn" id="copyData">Copy yearly results</button> <span class="flat" id="copyMsg"></span></p>
@@ -252,7 +253,7 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 </div></section>
 <section class="sec" id="resSec"><div class="wrap">
   <h2>Model coefficients</h2>
-  <ul class="pts"><li>This table lists every effect in the model.</li><li>Each effect has a low, central and high value taken from the evidence.</li><li>You can type your own value in the last column.</li><li>Your values stay in this browser and are not part of shared links.</li></ul>
+  <ul class="pts"><li>This table lists every effect in the model.</li><li>Each effect has a cautious, most likely and optimistic value taken from the research.</li><li>You can type your own value in the last column.</li><li>Your values stay in this browser and are not part of shared links.</li></ul>
   <p><button type="button" class="btn" id="cfReset">Reset all coefficients</button></p>
   <div class="scroll"><table class="stack" id="cfTbl"></table></div>
 </div></section>
@@ -277,8 +278,8 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 #big{order:-1;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 48px;align-items:start;justify-content:stretch;text-align:left;border:0;border-bottom:1px solid var(--line);padding:6px 0 18px;container-type:normal}
 #big .bpair{grid-row:1/3;justify-content:flex-start;align-self:center;gap:0;width:auto}
 #big .bk{flex:0 0 auto;align-items:flex-start}
-#big .bk+.bk{border-left:1px solid var(--line);padding-left:40px;margin-left:40px}
-#big .bn{font-size:clamp(72px,8.6vw,132px);line-height:.95}
+#big .bk+.bk{border-left:1px solid var(--line);padding-left:30px;margin-left:30px}
+#big .bn{font-size:clamp(60px,6.6vw,112px);line-height:.95}
 #big .bl{font-size:17px;max-width:none;margin-top:8px;text-align:left}
 #big .bs{grid-column:2;font-size:16px;margin-top:10px;text-align:left}
 #big .mbox{grid-column:2;margin-top:4px}
@@ -287,6 +288,9 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 .mrow #rngWrap[hidden]{display:none}
 @media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)!important}}
 @media(max-width:900px){#big .bk{flex:1 1 0;min-width:0}#big .bk+.bk{padding-left:14px;margin-left:14px}#big .bl{font-size:13px}}
+
+@media(max-width:900px){#big .bn{font-size:clamp(30px,10vw,80px)}#big .bk+.bk{padding-left:10px;margin-left:10px}#big .bl{font-size:12px}}
+@media(max-width:600px){.mrow #rngWrap{flex-wrap:wrap}.mrow #rngSeg button{font-size:11.5px;padding-left:9px;padding-right:9px;letter-spacing:.04em}}
 </style>
 <div class="ov" id="ov" hidden><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" id="pop"></div></div>
 
@@ -391,7 +395,7 @@ const UNIT={pct:'per 100% implemented',up:'per unit',down:'per unit lower',k:'pe
 const MODES={
  s:{L:['capex','logi','power','women','labour','edu','tariff','dereg','courts','tax'],note:'You are in Learn mode. It shows the ten main levers and four challenges to try. Open the \u22ee menu on any slider to learn what it does and see the evidence.'},
  p:{L:REF.filter(l=>l.p!=='det').map(l=>l.id),note:'You are in Plan mode. It shows all 18 levers and a running budget. Open the \u22ee menu on a slider to choose the year a reform starts and to reach finer levers.'},
- r:{L:REF.map(l=>l.id),note:'You are in Analyse mode. Shaded bands on the graphs show the range of the evidence. The Trade-offs page shows how sure each effect is, and the How it works page lets you change the model\u2019s numbers.'}
+ r:{L:REF.map(l=>l.id),note:'You are in Analyse mode. Shaded bands on the graphs show the range from cautious to optimistic estimates of how well reforms work. The Trade-offs page shows how sure each effect is, and the How it works page lets you change the model\u2019s numbers.'}
 };
 
 const PRESETS={
@@ -573,9 +577,9 @@ function draw(i){
   let band='';if(res.lo){const L1=res.lo[m.s],H1=res.hi[m.s],mn=L1.map((q,j)=>Math.min(q,H1[j])),mx=H1.map((q,j)=>Math.max(q,L1[j]));band=`<polygon points="${P(mx).join(' ')} ${P(mn).reverse().join(' ')}" fill="var(--g)" fill-opacity=".22" stroke="var(--g)" stroke-opacity=".5" stroke-dasharray="3 3"/>`;fill+=band}
   lines+=`<polyline points="${P(a).join(' ')}" fill="none" stroke="#111" stroke-width="2.5"/><polyline points="${P(b).join(' ')}" fill="none" stroke="var(--g)" stroke-width="3.5" stroke-linejoin="round"/>`;
   lines+=`<line x1="${x(jj)}" x2="${x(jj)}" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" stroke-opacity=".4"/><circle cx="${x(jj)}" cy="${y(a[jj])}" r="4.5" fill="#111"/><circle cx="${x(jj)}" cy="${y(b[jj])}" r="5.5" fill="var(--g)" stroke="#fffdf7" stroke-width="1.5"/>`;
-  c.leg.innerHTML=`<span><i class="ln b"></i>Status quo</span><span><i class="ln"></i>Your scenario</span>`+(res.lo?`<span><i style="background:rgba(31,111,107,.35)"></i>Evidence range</span>`:'');
+  c.leg.innerHTML=`<span><i class="ln b"></i>Status quo</span><span><i class="ln"></i>Your scenario</span>`+(res.lo?`<span><i style="background:rgba(31,111,107,.35)"></i>Cautious to optimistic</span>`:'');
   c.ro.innerHTML=`In ${YR[jj]}, your reforms give <b>${esc(m.f(b[jj]))}</b>. The status quo gives ${esc(m.f(a[jj]))}. <span class="flat">Shown as ${esc(m.u)}.</span>`;
-  tip=`<div class="yr">${YR[jj]}</div><div><i style="background:var(--g)"></i>Your scenario: <b>${esc(m.f(b[jj]))}</b></div><div><i style="background:#111"></i>Status quo: <b>${esc(m.f(a[jj]))}</b></div><div class="flat">Difference: ${esc((b[jj]-a[jj]>=0?'+':'\u2212')+m.f(Math.abs(b[jj]-a[jj])))}</div>`+(res.lo?`<div class="flat">Evidence range: ${esc(m.f(Math.min(res.lo[m.s][jj],res.hi[m.s][jj])))} to ${esc(m.f(Math.max(res.lo[m.s][jj],res.hi[m.s][jj])))}</div>`:'');
+  tip=`<div class="yr">${YR[jj]}</div><div><i style="background:var(--g)"></i>Your scenario: <b>${esc(m.f(b[jj]))}</b></div><div><i style="background:#111"></i>Status quo: <b>${esc(m.f(a[jj]))}</b></div><div class="flat">Difference: ${esc((b[jj]-a[jj]>=0?'+':'\u2212')+m.f(Math.abs(b[jj]-a[jj])))}</div>`+(res.lo?`<div class="flat">Cautious to optimistic: ${esc(m.f(Math.min(res.lo[m.s][jj],res.hi[m.s][jj])))} to ${esc(m.f(Math.max(res.lo[m.s][jj],res.hi[m.s][jj])))}</div>`:'');
   ty=Math.min(y(a[jj]),y(b[jj]));
  }
  svg.innerHTML=fill+grid+lines+labels;
@@ -665,9 +669,13 @@ function render(){
  $('bigNow').innerHTML=`${g1.toFixed(1)}<small>%</small>`;
  $('bigNowL').innerHTML=ST?`${esc(SB[ST].n)} growth<br>this year, 2026-27`:'GDP growth<br>this year, 2026-27';
  $('bigNum').innerHTML=`${as.toFixed(1)}<small>%</small>`;
+ const usd=x=>x>=1?`$${x.toFixed(1)}<small>T</small>`:`$${Math.round(x*1000)}<small>B</small>`,usdT=x=>x>=1?`$${x.toFixed(1)} trillion`:`$${Math.round(x*1000)} billion`;
+ $('bigGdp').innerHTML=usd(scen.gdp[T]);
+ $('bigGdpL').innerHTML=(ST?`${esc(SB[ST].n)} economy`:'Size of the economy')+'<br>in 2047';
+ $('bigGdp').parentNode.title=`Real GDP in 2047, at 2025-26 prices and exchange rates. Today it is ${usdT(scen.gdp[0])}.`;
  $('big').classList.toggle('neg',dg<-.01);
  $('bigL').innerHTML=ST?`${esc(SB[ST].n)} average growth<br>2026\u20132047`:'Average GDP growth<br>2026\u20132047';
- $('bigSub').innerHTML=`The status quo gives <b>${g1b.toFixed(1)}%</b> this year and <b>${ab.toFixed(1)}%</b> on average. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span> ${dg>=0?'to':'from'} the average.`;
+ $('bigSub').innerHTML=`The status quo gives <b>${g1b.toFixed(1)}%</b> this year, <b>${ab.toFixed(1)}%</b> on average and a <b>${usdT(base.gdp[T])}</b> economy by 2047. Today it is ${usdT(base.gdp[0])}. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span> ${dg>=0?'to':'from'} the average.`;
  // mode box
  let mb='';
  if(mode==='s'&&!ST){
@@ -756,7 +764,7 @@ function buildCf(){
   const a=l.eff[k],o=ov[l.id]?.[k];
   rows+=`<tr><td>${esc(l.n)}</td><td>${EFN[k]} <span class="flat">${UNIT[l.x]||''}</span></td><td class="n">${a[0]}</td><td class="n">${a[1]}</td><td class="n">${a[2]}</td><td class="n"><input class="cfin${o!=null?' ed':''}" type="number" step="any" data-cf="${l.id}|${k}" value="${o!=null?o:''}" placeholder="${a[RI[rng]]}" aria-label="${esc(l.n)} ${EFN[k]}"></td></tr>`}));
  Object.entries(PARAM).forEach(([k,p])=>{const o=ov[k]?.v;rows+=`<tr><td>${esc(p.n)}</td><td>${esc(p.u)}</td><td class="n">${p.v[0]}</td><td class="n">${p.v[1]}</td><td class="n">${p.v[2]}</td><td class="n"><input class="cfin${o!=null?' ed':''}" type="number" step="any" data-cf="${k}|v" value="${o!=null?o:''}" placeholder="${p.v[RI[rng]]}" aria-label="${esc(p.n)}"></td></tr>`});
- $('cfTbl').innerHTML=`<thead><tr><th>Lever</th><th>Effect</th><th class="n">Low</th><th class="n">Central</th><th class="n">High</th><th class="n">Your value</th></tr></thead><tbody>${rows}</tbody>`;
+ $('cfTbl').innerHTML=`<thead><tr><th>Lever</th><th>Effect</th><th class="n">Cautious</th><th class="n">Most likely</th><th class="n">Optimistic</th><th class="n">Your value</th></tr></thead><tbody>${rows}</tbody>`;
 }
 const cfGet=(id,k)=>id in PARAM?cf(id):cf(id,k);
 function buildSrc(){
@@ -771,7 +779,7 @@ function buildSrc(){
 // ---------- popover
 function openPop(id){
  const l=LV[id];const subs=mode!=='s'&&mode!=='r'?L.filter(s=>s.par===id):[];
- const eff=Object.entries(l.eff).map(([k,a])=>`${EFN[k]}: <b>${cfGet(id,k)}</b> ${UNIT[l.x]||''} <span class="flat">(evidence range ${a[0]} to ${a[2]})</span>`).join('<br>');
+ const eff=Object.entries(l.eff).map(([k,a])=>`${EFN[k]}: <b>${cfGet(id,k)}</b> ${UNIT[l.x]||''} <span class="flat">(cautious ${a[0]}, optimistic ${a[2]})</span>`).join('<br>');
  $('pop').innerHTML=`<button type="button" class="x" id="popX" aria-label="Close">\u00d7</button><h3 id="popT">${esc(l.n)}</h3>${bul(l.why)}
  <dl><dt>Today</dt><dd>${esc(fmt(l,l.sq))}</dd><dt>Your setting</dt><dd>${esc(fmt(l,v[id]))}</dd>
  ${eff?`<dt>Effects in model</dt><dd>${eff}</dd>`:''}
