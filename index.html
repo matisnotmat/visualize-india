@@ -489,9 +489,9 @@ const isOn=id=>Math.abs(v[id]-SQ[id])>1e-9;
 // ---------- chart metrics
 const M={
  growth:{t:'Real GDP growth',u:'% a year',f:x=>x.toFixed(1)+'%',s:'g'},
- src:{t:'Sources of growth',u:'pp of GDP growth',f:x=>x.toFixed(1),stack:[['cK','Capital','--c1'],['cL','Workers','--c2'],['cH','Skills','--c3'],['cA','Productivity & shocks','--c4']],tot:'g',from:1},
+ src:{t:'Sources of growth',u:'% a year',f:x=>x.toFixed(1)+'%',pf:x=>x.toFixed(1)+' points',totN:'GDP growth',totL:'growth',stack:[['cK','Capital','--c1'],['cL','Workers','--c2'],['cH','Skills','--c3'],['cA','Productivity & shocks','--c4']],tot:'g',from:1},
  gdp:{t:'Real GDP',u:'$ trillion',f:x=>'$'+x.toFixed(1)+'T',s:'gdp',zero:1},
- sector:{t:'GDP by sector',u:'$ trillion',f:x=>'$'+x.toFixed(1)+'T',stack:[['agri','Agriculture','--c3'],['ind','Industry','--c1'],['svc','Services','--c2']],tot:'gdp',from:0,zero:1},
+ sector:{t:'GDP by sector',u:'$ trillion',f:x=>'$'+x.toFixed(1)+'T',totN:'real GDP',totL:'total',stack:[['agri','Agriculture','--c3'],['ind','Industry','--c1'],['svc','Services','--c2']],tot:'gdp',from:0,zero:1},
  pc:{t:'GDP per person',u:'US$',f:x=>'$'+Math.round(x).toLocaleString('en-US'),s:'pc',zero:1,ref:[HI,'\u2248 high-income line']},
  jobs:{t:'Jobs',u:'crore people employed',f:x=>x.toFixed(1)+' cr',s:'jobs'},
  une:{t:'Unemployment rate',u:'%',f:x=>x.toFixed(1)+'%',s:'une'},
@@ -542,10 +542,11 @@ function draw(i){
  if(m.stack){
   layers.forEach(L2=>{fill+=`<polygon points="${P(L2.b).join(' ')} ${P(L2.a).reverse().join(' ')}" fill="var(${L2.col})"/>`});
   lines+=`<polyline points="${P(B[m.tot]).join(' ')}" fill="none" stroke="#F5EEDC" stroke-width="5"/><polyline points="${P(B[m.tot]).join(' ')}" fill="none" stroke="#111" stroke-width="2.5"/>`;
-  c.leg.innerHTML=layers.map(L2=>`<span><i style="background:var(${L2.col})"></i>${esc(L2.nm)}</span>`).join('')+`<span><i class="ln b"></i>Status quo total</span>`;
-  c.ro.innerHTML=`In ${YR[j]}, your reforms give a total of <b>${esc(m.f(Sc[m.tot][j]))}</b>. The status quo total is ${esc(m.f(B[m.tot][j]))}.`;
+  c.leg.innerHTML=layers.map(L2=>`<span><i style="background:var(${L2.col})"></i>${esc(L2.nm)}</span>`).join('')+`<span><i class="ln b"></i>Status quo ${esc(m.totL||'total')}</span>`;
+  {const pf=m.pf||m.f,parts=layers.map(L2=>`${L2.nm.toLowerCase()} ${pf(Sc[L2.k][j])}`),lst=parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1];
+  c.ro.innerHTML=`In ${YR[j]}, ${esc(m.totN||'the total')} is <b>${esc(m.f(Sc[m.tot][j]))}</b>${m.pf?' a year':''}. It is made up of ${esc(lst)}. The black line is the status quo, at ${esc(m.f(B[m.tot][j]))}.`;}
   lines+=`<line x1="${x(j)}" x2="${x(j)}" y1="${mt}" y2="${H-mb}" stroke="var(--ink)" stroke-opacity=".45"/>`;
-  tip=`<div class="yr">${YR[j]}</div>`+layers.slice().reverse().map(L2=>`<div><i style="background:var(${L2.col})"></i>${esc(L2.nm)}: <b>${esc(m.f(Sc[L2.k][j]))}</b></div>`).join('')+`<div>Your total: <b>${esc(m.f(Sc[m.tot][j]))}</b></div><div>Status quo total: <b>${esc(m.f(B[m.tot][j]))}</b></div>`;
+  tip=`<div class="yr">${YR[j]}</div>`+layers.slice().reverse().map(L2=>`<div><i style="background:var(${L2.col})"></i>${esc(L2.nm)}: <b>${esc((m.pf||m.f)(Sc[L2.k][j]))}</b></div>`).join('')+`<div>Your ${esc(m.totL||'total')}: <b>${esc(m.f(Sc[m.tot][j]))}</b></div><div>Status quo ${esc(m.totL||'total')}: <b>${esc(m.f(B[m.tot][j]))}</b></div>`;
   ty=y(Math.max(...layers.map(L2=>L2.b[j])));
  }else{
   const a=B[m.s],b=Sc[m.s];
