@@ -388,7 +388,7 @@ const PRESETS={
 
 // ---------- state
 const v={...SQ};
-let mode='p',rng='c',ov={},hist=[],pending=false;
+let mode='s',rng='c',ov={},hist=[],pending=false;
 const charts=[{key:'src',el:$('ch0')},{key:'growth',el:$('ch1')}];
 const RI={l:0,c:1,h:2};
 const cf=(id,k)=>{const o=ov[id];if(o&&o[k]!=null&&!isNaN(o[k]))return o[k];return id in PARAM?PARAM[id].v[RI[rng]]:LV[id].eff[k][RI[rng]]};
@@ -998,9 +998,9 @@ const snapL=(l,x)=>+clamp(Math.round((x-l.min)/l.st)*l.st+l.min,l.min,l.max).toF
 const tgt=(c,B)=>{const x=CTYM[c].b[B.k];return x==null?null:snapL(LV[B.lv],B.conv(x))};
 const isSet=(lv,t)=>Math.abs(v[lv]-t)<1e-6;
 const better=c=>BEN.filter(B=>{const cv=CTYM[c].b[B.k];return cv!=null&&(B.better>0?cv>INDB[B.k]:cv<INDB[B.k])});
-function cmBtn(c,B){const t=tgt(c,B),on=isSet(B.lv,t);return `<button type="button" class="${on?'on':''}" aria-pressed="${on}" data-cm="${c}|${B.k}">${on?'\u2713 ':''}${esc(LV[B.lv].n)}: ${esc(fmt(LV[B.lv],t))}${on?' (applied)':''}</button>`}
-function allBtn(c){const bs=BEN.filter(B=>tgt(c,B)!=null),on=bs.every(B=>isSet(B.lv,tgt(c,B))),n=esc(CTYM[c].n);return `<button type="button" class="all${on?' on':''}" aria-pressed="${on}" data-all="${c}">${on?`\u2713 All of ${n}\u2019s levels are applied`:`Adopt all of ${n}\u2019s levels (${bs.length} levers)`}</button>`}
-function leadBtn(){const fr=frontier(),on=Object.entries(fr).every(([k,x])=>isSet(k,x));return `<button type="button" class="all${on?' on':''}" aria-pressed="${on}" data-lead="1">${on?'\u2713 India is at the world frontier (applied)':'Set India at the world frontier'}</button>`}
+function cmBtn(c,B){const t=tgt(c,B),on=isSet(B.lv,t);return `<button type="button" class="${on?'on':''}" aria-pressed="${on}"${on?' title="Click again to remove"':''} data-cm="${c}|${B.k}">${on?'\u2713 ':''}${esc(LV[B.lv].n)}: ${esc(fmt(LV[B.lv],t))}${on?' (applied)':''}</button>`}
+function allBtn(c){const bs=BEN.filter(B=>tgt(c,B)!=null),on=bs.every(B=>isSet(B.lv,tgt(c,B))),n=esc(CTYM[c].n);return `<button type="button" class="all${on?' on':''}" aria-pressed="${on}"${on?' title="Click again to remove"':''} data-all="${c}">${on?`\u2713 All of ${n}\u2019s levels are applied`:`Adopt all of ${n}\u2019s levels (${bs.length} levers)`}</button>`}
+function leadBtn(){const fr=frontier(),on=Object.entries(fr).every(([k,x])=>isSet(k,x));return `<button type="button" class="all${on?' on':''}" aria-pressed="${on}"${on?' title="Click again to remove"':''} data-lead="1">${on?'\u2713 India is at the world frontier (applied)':'Set India at the world frontier'}</button>`}
 function ctyBtns(c){return c==='__lead'?leadBtn():allBtn(c)+better(c).map(B=>cmBtn(c,B)).join('')}
 function refreshCty(c){const b=$('ctyBtns');if(b)b.innerHTML=ctyBtns(c)}
 function openCty(c,msg){
@@ -1020,7 +1020,7 @@ function openCty(c,msg){
  <h4>Where India and ${esc(x.n)} overlap</h4>${bul(x.overlap)}
  <h4>Room to grow trade</h4>${bul(x.scope)}
  <h4>Where India can lead</h4>${bul(x.lead)}
- <h4>Try their levels in the simulator</h4>${bul(`The first button copies all of ${x.n}\u2019s levels, including areas where India is already ahead. The other buttons copy one area where ${x.n} does better than India.`)}<div class="bopts" id="ctyBtns">${ctyBtns(c)}</div><p class="cmsg" id="ctyMsg" aria-live="polite"></p>`}
+ <h4>Try their levels in the simulator</h4><div class="bopts" id="ctyBtns">${ctyBtns(c)}</div><p class="cmsg" id="ctyMsg" aria-live="polite"></p>`}
  <h4>Sources and notes</h4>${bul(`Sources: World Bank World Development Indicators (tariffs 2022, ILO estimates of women\u2019s participation 2025, latest research, education and health spending), and the World Bank\u2019s Doing Business 2020 for contract days. Women\u2019s participation is adjusted by 2.9 points when set on the slider, because the ILO measures it differently from India\u2019s survey. Some values are capped by the slider\u2019s range.`)}`;
  $('ov').hidden=false;$('popX').focus();
 }
@@ -1030,14 +1030,26 @@ $('ctyList').addEventListener('keydown',e=>{const os=[...$('ctyList').querySelec
  if(e.key==='ArrowDown'){e.preventDefault();os[Math.min(os.length-1,i+1)].focus()}else if(e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,i-1)].focus()}
  else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i>=0){ctyOpen(false);openCty(os[i].dataset.cty)}}else if(e.key==='Escape'){ctyOpen(false);$('ctyBtn').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.cty')&&!$('ctyList').hidden)ctyOpen(false)});
+const PREV={};
+function applyLv(lv,t){if(!isSet(lv,t)){if(!(lv in PREV))PREV[lv]=v[lv];v[lv]=t}}
+function revertLv(lv){v[lv]=(lv in PREV)?PREV[lv]:SQ[lv];delete PREV[lv]}
 $('pop').addEventListener('click',e=>{
  const m=e.target.closest('[data-cm]'),a=e.target.closest('[data-all]'),ld=e.target.closest('[data-lead]');
  if(!m&&!a&&!ld)return;
  hist.push(JSON.stringify({v,stv}));
  let c,msg,sel;
- if(m){const[cc,k]=m.dataset.cm.split('|');c=cc;const B=BEN.find(b=>b.k===k);v[B.lv]=tgt(c,B);msg=`${LV[B.lv].n} is now set at ${CTYM[c].n}\u2019s level: ${fmt(LV[B.lv],v[B.lv])}.`;sel=`[data-cm="${m.dataset.cm}"]`}
- else if(a){c=a.dataset.all;const bs=BEN.filter(B=>tgt(c,B)!=null);bs.forEach(B=>{v[B.lv]=tgt(c,B)});msg=`${bs.length} levers are now set at ${CTYM[c].n}\u2019s levels.`;sel='[data-all]'}
- else{c='__lead';Object.assign(v,frontier());msg='Six levers are now set at the world frontier.';sel='[data-lead]'}
+ if(m){const[cc,k]=m.dataset.cm.split('|');c=cc;const B=BEN.find(b=>b.k===k),t=tgt(c,B),nm=LV[B.lv].n;
+  if(isSet(B.lv,t)){revertLv(B.lv);msg=`${nm} is back to ${fmt(LV[B.lv],v[B.lv])}.`}
+  else{applyLv(B.lv,t);msg=`${nm} is now set at ${CTYM[c].n}\u2019s level: ${fmt(LV[B.lv],v[B.lv])}.`}
+  sel=`[data-cm="${m.dataset.cm}"]`}
+ else if(a){c=a.dataset.all;const bs=BEN.filter(B=>tgt(c,B)!=null);
+  if(bs.every(B=>isSet(B.lv,tgt(c,B)))){bs.forEach(B=>revertLv(B.lv));msg=`${CTYM[c].n}\u2019s levels are removed. These levers are back where they were.`}
+  else{bs.forEach(B=>applyLv(B.lv,tgt(c,B)));msg=`${bs.length} levers are now set at ${CTYM[c].n}\u2019s levels.`}
+  sel='[data-all]'}
+ else{c='__lead';const fr=frontier();
+  if(Object.entries(fr).every(([k,x])=>isSet(k,x))){Object.keys(fr).forEach(revertLv);msg='The world frontier levels are removed. These levers are back where they were.'}
+  else{Object.entries(fr).forEach(([k,x])=>applyLv(k,x));msg='Six levers are now set at the world frontier.'}
+  sel='[data-lead]'}
  render();refreshCty(c);$('ctyMsg').textContent=msg;const nb=$('pop').querySelector(sel);if(nb)nb.focus({preventScroll:true});
 });
 buildCty();
