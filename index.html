@@ -25,7 +25,7 @@ a{color:var(--acc)}
 .top .wrap.hdr{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px 14px}
 .top .hl{display:flex;flex-wrap:nowrap;align-items:center;gap:8px 10px;justify-self:start}
 .top .wrap.hdr .brand{justify-self:center;margin:0}
-.top .wrap.hdr .tb{justify-self:end;margin-left:0;justify-content:flex-end;flex-wrap:nowrap}.top .wrap.hdr .tb select{max-width:124px}.top .wrap.hdr .tb .wb1{display:inline}.top .wrap.hdr .tb .wb2{display:none}@media(max-width:1439px){.top .wrap.hdr .tb .wb1{display:none}.top .wrap.hdr .tb .wb2{display:inline}}.top .wrap.hdr .tb{gap:5px}
+.top .wrap.hdr .tb{justify-self:end;margin-left:0;justify-content:flex-end;flex-wrap:nowrap}.top .wrap.hdr .tb select{max-width:116px}.top .wrap.hdr .tb #stateSel{max-width:104px}.top .wrap.hdr .tb #preset{max-width:142px}.top .wrap.hdr .tb .wb1{display:inline}.top .wrap.hdr .tb .wb2{display:none}@media(max-width:1439px){.top .wrap.hdr .tb .wb1{display:none}.top .wrap.hdr .tb .wb2{display:inline}}.top .wrap.hdr .tb{gap:5px}
 
 @media(max-width:1300px){.top .wrap.hdr{display:grid;grid-template-columns:1fr}.top .hl,.top .wrap.hdr .tb{flex-wrap:wrap}.top .wrap.hdr .brand{order:-1}.top .hl{justify-self:center;justify-content:center}.top .wrap.hdr .tb{justify-self:center;justify-content:center}}
 </style>
@@ -63,8 +63,8 @@ a{color:var(--acc)}
   <a class="brand" href="#" id="brand">Visualize India</a>
   <div class="tb">
     <select id="stateSel" aria-label="Choose all of India or a state"><option value="">All India</option></select>
-    <div class="cty"><button type="button" id="ctyBtn" aria-haspopup="listbox" aria-expanded="false"><img class="flag" src="flags/in.svg" alt="" width="20" height="15"> <span class="wb1">World benchmarks</span><span class="wb2">Benchmarks</span> <span aria-hidden="true">▾</span></button><ul id="ctyList" role="listbox" aria-label="Choose a country" hidden></ul></div>
-    <select id="preset" aria-label="Load a scenario"><option value="">Load a scenario</option></select>
+    <div class="cty"><button type="button" id="ctyBtn" aria-haspopup="listbox" aria-expanded="false"><span id="ctyLbl"><span class="wb1">Compare with: </span><img class="flag" src="flags/in.svg" alt="" width="20" height="15"> India</span> <span aria-hidden="true">▾</span></button><button type="button" id="ctyClr" hidden aria-label="Remove the comparison and put these levers back" title="Remove the comparison">✕</button><ul id="ctyList" role="listbox" aria-label="Choose a country" hidden></ul></div>
+    <select id="preset" aria-label="Load a scenario"><option value="">Scenarios</option></select>
     <button type="button" id="undo" disabled title="Undo" aria-label="Undo">↶<span class="bt"> Undo</span></button>
     <button type="button" id="reset" title="Back to status quo" aria-label="Reset to status quo">⌂<span class="bt"> Reset</span></button>
     <button type="button" id="shareBtn" class="share">Share</button>
@@ -117,7 +117,7 @@ a{color:var(--acc)}
 .sr{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 150px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line)}.st{position:relative;height:14px;background:#fbf7ee;border-radius:3px}.st .zero{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#1c1712}.st .rg{position:absolute;top:2px;bottom:2px;background:#1F6F6B;border-radius:3px}
 .blist{display:grid;gap:12px;margin-top:10px}.barea{border-top:1px solid var(--line);padding-top:8px}.barea h4{margin:0 0 4px;font:400 14px "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.05em}.bopts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.bopts button{min-height:36px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:0 10px;cursor:pointer;font-weight:600}.bopts button:hover{border-color:var(--ink)}.bopts button.on{background:#1F6F6B;border-color:#1F6F6B;color:#fff}.bopts button.all{border-color:#1c1712;border-width:2px}.bopts button.all.on{border-color:#1F6F6B}.cmsg{min-height:20px;margin:2px 0 8px;font-weight:600;color:#1F6F6B}.bnote{font-size:13px;color:var(--mut);margin:2px 0}
 .cty{position:relative}
-#ctyBtn{display:inline-flex;align-items:center;gap:6px}
+#ctyBtn{display:inline-flex;align-items:center;gap:6px;max-width:205px}#ctyLbl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cty{display:inline-flex;gap:4px;align-items:center}#ctyClr{min-width:34px;padding:0 8px!important}#ctyBtn.act{background:#fff;color:#B5532F;border-color:#fff}.bm{position:absolute;top:-9px;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;line-height:0;z-index:2}.bm img{width:16px;height:12px;border:1px solid rgba(0,0,0,.25);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.2)}.bm.st{font:700 14px/1 sans-serif;color:#1F6F6B;line-height:1}.bm:hover img,.bm:focus-visible img{outline:2px solid #1F6F6B;outline-offset:1px}.bm.on{opacity:.35}.sv .v img{width:16px;height:12px;vertical-align:-1px;margin-right:4px;border:1px solid rgba(0,0,0,.2)}
 #ctyList{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#fffdf7;color:var(--ink);list-style:none;margin:0;padding:6px;border-radius:8px;box-shadow:0 10px 30px rgba(40,30,15,.25);width:270px;max-height:min(70vh,560px);overflow:auto;border:1px solid var(--line)}
 #ctyList .grp{font:400 11.5px "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);padding:8px 8px 4px}
 #ctyList [role=option]{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:14.5px;min-height:38px}
@@ -237,6 +237,7 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
     <li><b>Poverty.</b><ul class="pts"><li>Poverty is the share of people living on less than $4.20 a day.</li><li>It starts at about 14%, the World Bank’s estimate for 2026.</li><li>It falls as income per person rises, and it rises if inequality grows.</li><li>The inequality figures only show the likely direction.</li><li>They are the least certain part of the model.</li></ul></li>
     <li><b>States.</b><ul class="pts"><li>Each state starts from its own size, recent growth, debt and share of women in work.</li><li>It covers all 28 states plus Delhi, Jammu and Kashmir and Puducherry.</li><li>Sizes come from state budget figures for 2025-26.</li><li>Debt comes from PRS Legislative Research’s State of State Finances 2025, for 2024-25; Puducherry’s debt is an estimate.</li><li>Very high recent growth figures for some small states are capped, so they do not dominate the model.</li><li>Women’s participation comes from the PLFS for 2022-23.</li><li>The model uses the same reform effects for every state, because most of the evidence is national.</li><li>State results are therefore rougher than All-India results.</li></ul></li>
     <li><b>Start years.</b><ul class="pts"><li>In Plan and Analyse modes, you can delay a reform.</li><li>A delayed reform adds nothing, and costs nothing, until its start year.</li></ul></li>
+    <li><b>Compare with.</b><ul class="pts"><li>Pick a country from the Compare with menu to read its briefing.</li><li>Its levels then show as small flags on the sliders. Click a flag to use that level, and click it again to remove it.</li><li>Sliders set to a country’s level show its flag and name.</li><li>The ✕ next to the menu removes the comparison and puts those levers back.</li></ul></li>
     <li><b>World benchmarks.</b><ul class="pts"><li>The menu covers the G20 members, the European Union, Vietnam, Singapore, the UAE and Israel.</li><li>Figures come from the World Bank’s World Development Indicators and its Doing Business 2020 survey.</li><li>These use the same method for every country, so India’s own official figures can differ a little.</li><li>Each briefing explains what India can learn, why it should not simply copy, and where India can lead.</li><li>The aim is to set the standard, not to follow it.</li></ul></li>
     <li><b>Map.</b> India’s outline follows the official boundary of the Survey of India, using DataMeet’s open India composite map (CC0). State borders come from DataMeet’s state map (MIT licence). State buttons sit at each state’s approximate centre.</li>
     <li><b>Flags.</b> Flag images come from the open-source flag-icons project (MIT licence).</li>
@@ -388,6 +389,7 @@ const PRESETS={
 
 // ---------- state
 const v={...SQ};
+let CMP=null;const SRC={};
 let mode='s',rng='c',ov={},hist=[],pending=false;
 const charts=[{key:'src',el:$('ch0')},{key:'growth',el:$('ch1')}];
 const RI={l:0,c:1,h:2};
@@ -599,7 +601,22 @@ const curV=()=>ST?stateVals(ST):v;
 const asmOf=()=>{const a={};['impl','world','oil','monsoon','demo'].forEach(k=>a[k]=v[k]);return a};
 function withRng(r,fn){const k=rng;rng=r;try{return fn()}finally{rng=k}}
 const tealScale=g=>{const t=clamp((g-5)/4,0,1);const a=[226,236,232],b=[23,92,88];return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')})`};
+function bName(c){return c==='__lead'?'World frontier':CTYM[c].n}
+function bFlag(c,w=16){return c==='__lead'?'<span aria-hidden="true">\u2605</span>':`<img class="flag" src="flags/${CTYM[c].c}.svg" alt="" width="${w}" height="${Math.round(w*.75)}">`}
+function bTgt(c,lv){if(c==='__lead'){const f=frontier();return lv in f?f[lv]:null}const B=BEN.find(b=>b.lv===lv);return B?tgt(c,B):null}
+function pruneSRC(){Object.keys(SRC).forEach(lv=>{const t=bTgt(SRC[lv],lv);if(t==null||Math.abs(v[lv]-t)>1e-6){delete SRC[lv];if(typeof PREV!=='undefined')delete PREV[lv]}})}
+function updCtyBtn(){
+ const codes=[...new Set(Object.values(SRC))],b=$('ctyBtn');
+ let h;
+ if(codes.length===1)h=codes[0]==='__lead'?`${bFlag('__lead')} World frontier levels`:`${bFlag(codes[0],20)} ${esc(bName(codes[0]))}\u2019s levels`;
+ else if(codes.length>1)h=`${codes.length} countries\u2019 levels`;
+ else if(CMP)h=`<span class="wb1">Compare with: </span>${bFlag(CMP,20)} ${esc(bName(CMP))}`;
+ else h=`<span class="wb1">Compare with: </span><img class="flag" src="flags/in.svg" alt="" width="20" height="15"> India`;
+ $('ctyLbl').innerHTML=h;b.classList.toggle('act',codes.length>0);
+ $('ctyClr').hidden=!(codes.length||CMP);
+}
 function render(){
+ pruneSRC();
  const B=curB(),cv=curV(),asm=asmOf();
  const base=run({...SQ,...asm},B),scen=run(cv,B);res={base,scen,lo:null,hi:null};
  if(mode==='r'){res.lo=withRng('l',()=>run(cv,B));res.hi=withRng('h',()=>run(cv,B))}
@@ -612,12 +629,19 @@ function render(){
   const locked=!!ST&&l.p!=='asm'&&l.lvl==='Centre';
   r.value=cv[l.id];r.disabled=locked;
   $('sl-'+l.id).classList.toggle('on',on);$('sl-'+l.id).classList.toggle('lock',locked);
-  $('v-'+l.id).textContent=locked?'set by the Centre':on?fmt(l,cv[l.id]):'status quo';
+  const sc=!ST&&on&&SRC[l.id];
+  if(sc){const e=$('v-'+l.id);e.innerHTML=`${bFlag(sc)}${esc(fmt(l,cv[l.id]))}`;e.title=`${bName(sc)}\u2019s level`}
+  else{$('v-'+l.id).title='';$('v-'+l.id).textContent=locked?'set by the Centre':on?fmt(l,cv[l.id]):'status quo'}
+  const tr=r.parentNode;tr.querySelectorAll('.bm').forEach(n=>n.remove());
+  const bt=CMP&&!ST&&l.p!=='asm'?bTgt(CMP,l.id):null;
+  if(bt!=null){const pc=(bt-l.min)/(l.max-l.min)*100,isOnB=Math.abs(v[l.id]-bt)<1e-6;
+   tr.insertAdjacentHTML('beforeend',`<button type="button" class="bm${CMP==='__lead'?' st':''}${isOnB?' on':''}" data-bm="${l.id}" style="left:calc(${pc}% + ${(12-pc*.24).toFixed(2)}px)" title="${esc(bName(CMP))}: ${esc(fmt(l,bt))}. ${isOnB?'Click to remove.':'Click to use this level.'}" aria-label="${esc(bName(CMP))} level for ${esc(l.n)}: ${esc(fmt(l,bt))}">${bFlag(CMP)}</button>`)}
   const c=$('c-'+l.id);
   if(l.p==='asm'){c.textContent=on?'moves both lines':'';c.className='c flat';c.title=''}
   else if(on&&!locked){c.textContent=sgn(contrib[l.id])+' pp';c.className='c '+cls(contrib[l.id]);c.title=`This change alone ${contrib[l.id]>=0?'adds':'takes away'} ${Math.abs(contrib[l.id]).toFixed(2)} percentage points of average yearly growth.`}
   else{c.textContent='';c.className='c';c.title=''}
  });
+ updCtyBtn();
  // headline
  const dg=as-ab;
  $('bigNum').innerHTML=`${as.toFixed(1)}<small>%</small>`;
@@ -992,7 +1016,7 @@ const fmtB=(B,x)=>x==null?'No data':B.k==='days'?Math.round(x).toLocaleString('e
 function frontier(){const o={};BEN.forEach(B=>{const vals=CTY.map(x=>x.b[B.k]).filter(x=>x!=null);const best=B.better>0?Math.max(...vals):Math.min(...vals);const l=LV[B.lv];o[B.lv]=snapL(l,B.conv(best))});return o}
 function buildCty(){
  const opt=x=>`<li role="option" tabindex="-1" data-cty="${x.c}">${flag(x.c)}<span>${esc(x.n)}</span></li>`;
- $('ctyList').innerHTML=`<li role="presentation" class="grp">G20 members</li>${CTY.filter(x=>x.g==='g').map(opt).join('')}<li role="presentation" class="grp">Other benchmarks</li>${CTY.filter(x=>x.g==='o').map(opt).join('')}<li role="presentation" class="grp">The frontier</li><li role="option" tabindex="-1" data-cty="__lead">${flag('in')}<span>India as world leader</span></li>`;
+ $('ctyList').innerHTML=`<li role="option" tabindex="-1" data-cty="__none">${flag('in')}<span>India (no comparison)</span></li><li role="presentation" class="grp">G20 members</li>${CTY.filter(x=>x.g==='g').map(opt).join('')}<li role="presentation" class="grp">Other benchmarks</li>${CTY.filter(x=>x.g==='o').map(opt).join('')}<li role="presentation" class="grp">The frontier</li><li role="option" tabindex="-1" data-cty="__lead">${flag('in')}<span>India as world leader</span></li>`;
 }
 function ctyOpen(open){$('ctyList').hidden=!open;$('ctyBtn').setAttribute('aria-expanded',open);if(open){const f=$('ctyList').querySelector('[role=option]');f&&f.focus()}}
 const snapL=(l,x)=>+clamp(Math.round((x-l.min)/l.st)*l.st+l.min,l.min,l.max).toFixed(4);
@@ -1026,14 +1050,18 @@ function openCty(c,msg){
  $('ov').hidden=false;$('popX').focus();
 }
 $('ctyBtn').addEventListener('click',()=>ctyOpen($('ctyList').hidden));
-$('ctyList').addEventListener('click',e=>{const li=e.target.closest('[data-cty]');if(!li)return;ctyOpen(false);openCty(li.dataset.cty)});
+$('ctyList').addEventListener('click',e=>{const li=e.target.closest('[data-cty]');if(!li)return;ctyOpen(false);pickCty(li.dataset.cty)});
 $('ctyList').addEventListener('keydown',e=>{const os=[...$('ctyList').querySelectorAll('[role=option]')],i=os.indexOf(document.activeElement);
  if(e.key==='ArrowDown'){e.preventDefault();os[Math.min(os.length-1,i+1)].focus()}else if(e.key==='ArrowUp'){e.preventDefault();os[Math.max(0,i-1)].focus()}
- else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i>=0){ctyOpen(false);openCty(os[i].dataset.cty)}}else if(e.key==='Escape'){ctyOpen(false);$('ctyBtn').focus()}});
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(i>=0){ctyOpen(false);pickCty(os[i].dataset.cty)}}else if(e.key==='Escape'){ctyOpen(false);$('ctyBtn').focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('.cty')&&!$('ctyList').hidden)ctyOpen(false)});
 const PREV={};
-function applyLv(lv,t){if(!isSet(lv,t)){if(!(lv in PREV))PREV[lv]=v[lv];v[lv]=t}}
-function revertLv(lv){v[lv]=(lv in PREV)?PREV[lv]:SQ[lv];delete PREV[lv]}
+function applyLv(lv,t,c){if(!isSet(lv,t)){if(!(lv in PREV))PREV[lv]=v[lv];v[lv]=t}if(c)SRC[lv]=c}
+function revertLv(lv){v[lv]=(lv in PREV)?PREV[lv]:SQ[lv];delete PREV[lv];delete SRC[lv]}
+function clearBench(){const ks=Object.keys(SRC);if(ks.length)hist.push(JSON.stringify({v,stv}));ks.forEach(revertLv);CMP=null;render()}
+function pickCty(c){if(c==='__none'){clearBench();return}CMP=c;openCty(c);render()}
+$('ctyClr').addEventListener('click',()=>{clearBench();$('ctyBtn').focus()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bm]');if(!t||!CMP)return;const lv=t.dataset.bm,bt=bTgt(CMP,lv);if(bt==null)return;hist.push(JSON.stringify({v,stv}));if(isSet(lv,bt))revertLv(lv);else applyLv(lv,bt,CMP);render();if($('ctyBtns'))refreshCty(CMP)});
 $('pop').addEventListener('click',e=>{
  const m=e.target.closest('[data-cm]'),a=e.target.closest('[data-all]'),ld=e.target.closest('[data-lead]');
  if(!m&&!a&&!ld)return;
@@ -1041,15 +1069,15 @@ $('pop').addEventListener('click',e=>{
  let c,msg,sel;
  if(m){const[cc,k]=m.dataset.cm.split('|');c=cc;const B=BEN.find(b=>b.k===k),t=tgt(c,B),nm=LV[B.lv].n;
   if(isSet(B.lv,t)){revertLv(B.lv);msg=`${nm} is back to ${fmt(LV[B.lv],v[B.lv])}.`}
-  else{applyLv(B.lv,t);msg=`${nm} is now set at ${CTYM[c].n}\u2019s level: ${fmt(LV[B.lv],v[B.lv])}.`}
+  else{applyLv(B.lv,t,c);msg=`${nm} is now set at ${CTYM[c].n}\u2019s level: ${fmt(LV[B.lv],v[B.lv])}.`}
   sel=`[data-cm="${m.dataset.cm}"]`}
  else if(a){c=a.dataset.all;const bs=BEN.filter(B=>tgt(c,B)!=null);
   if(bs.every(B=>isSet(B.lv,tgt(c,B)))){bs.forEach(B=>revertLv(B.lv));msg=`${CTYM[c].n}\u2019s levels are removed. These levers are back where they were.`}
-  else{bs.forEach(B=>applyLv(B.lv,tgt(c,B)));msg=`${bs.length} levers are now set at ${CTYM[c].n}\u2019s levels.`}
+  else{bs.forEach(B=>applyLv(B.lv,tgt(c,B),c));msg=`${bs.length} levers are now set at ${CTYM[c].n}\u2019s levels.`}
   sel='[data-all]'}
  else{c='__lead';const fr=frontier();
   if(Object.entries(fr).every(([k,x])=>isSet(k,x))){Object.keys(fr).forEach(revertLv);msg='The world frontier levels are removed. These levers are back where they were.'}
-  else{Object.entries(fr).forEach(([k,x])=>applyLv(k,x));msg='Six levers are now set at the world frontier.'}
+  else{Object.entries(fr).forEach(([k,x])=>applyLv(k,x,'__lead'));msg='Six levers are now set at the world frontier.'}
   sel='[data-lead]'}
  render();refreshCty(c);$('ctyMsg').textContent=msg;const nb=$('pop').querySelector(sel);if(nb)nb.focus({preventScroll:true});
 });
