@@ -94,7 +94,7 @@ a{color:var(--acc)}
 .bn{font:400 clamp(54px,6vw,84px)/1 "DM Serif Display",Georgia,serif;color:var(--g);letter-spacing:-.01em}.big.neg .bn{color:var(--bad)}
 .bn small{font-size:.5em}
 .bl{font:400 15px/1.3 "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.05em;margin-top:6px;max-width:12em}
-.bs{font-size:15px;color:var(--mut);margin-top:6px}
+.bs{font-size:15px;color:var(--mut);margin-top:6px}.big{container-type:inline-size}.bpair{display:flex;justify-content:center;align-items:flex-start;gap:6px 14px;width:100%}.bk{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}.bk+.bk{border-left:1px solid var(--line);padding-left:14px}.bpair .bn{font-size:clamp(30px,17cqw,72px)}.bpair .bl{max-width:11em;font-size:clamp(12px,5.6cqw,15px)}
 .bs b{color:var(--ink)}
 .up{color:var(--good)}.dn{color:var(--bad)}.flat{color:var(--mut)}
 .big{justify-content:flex-start;padding-top:10px}
@@ -138,8 +138,10 @@ a{color:var(--acc)}
     <div class="ch" id="ch0"></div>
     <div class="ch" id="ch1"></div>
     <div class="big" id="big">
-      <div class="bn" id="bigNum">6.0<small>%</small></div>
-      <div class="bl" id="bigL">Average real GDP growth 2026–2047</div>
+      <div class="bpair">
+        <div class="bk"><div class="bn b1" id="bigNow">6.8<small>%</small></div><div class="bl" id="bigNowL">GDP growth<br>this year, 2026-27</div></div>
+        <div class="bk"><div class="bn" id="bigNum">6.0<small>%</small></div><div class="bl" id="bigL">Average GDP growth<br>2026–2047</div></div>
+      </div>
       <div class="bs" id="bigSub">Status quo <b>6.0%</b></div>
       <div class="mbox" id="modeBox"></div>
     </div>
@@ -644,10 +646,13 @@ function render(){
  updCtyBtn();
  // headline
  const dg=as-ab;
+ const g1=scen.g[1],g1b=base.g[1];
+ $('bigNow').innerHTML=`${g1.toFixed(1)}<small>%</small>`;
+ $('bigNowL').innerHTML=ST?`${esc(SB[ST].n)} growth<br>this year, 2026-27`:'GDP growth<br>this year, 2026-27';
  $('bigNum').innerHTML=`${as.toFixed(1)}<small>%</small>`;
  $('big').classList.toggle('neg',dg<-.01);
- $('bigL').textContent=ST?`Average real growth of ${SB[ST].n} 2026\u20132047`:'Average real GDP growth 2026\u20132047';
- $('bigSub').innerHTML=`The status quo gives <b>${ab.toFixed(1)}%</b>. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span>.`;
+ $('bigL').innerHTML=ST?`${esc(SB[ST].n)} average growth<br>2026\u20132047`:'Average GDP growth<br>2026\u20132047';
+ $('bigSub').innerHTML=`The status quo gives <b>${g1b.toFixed(1)}%</b> this year and <b>${ab.toFixed(1)}%</b> on average. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span> ${dg>=0?'to':'from'} the average.`;
  // mode box
  let mb='';
  if(mode==='s'&&!ST){
