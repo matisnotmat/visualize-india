@@ -272,6 +272,21 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 .pop .sub h4{margin:4px 0;font:400 13px "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.06em}
 .codebox{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .codebox input{flex:1 1 220px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-family:ui-monospace,monospace}
+
+.dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#big{order:-1;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 48px;align-items:start;justify-content:stretch;text-align:left;border:0;border-bottom:1px solid var(--line);padding:6px 0 18px;container-type:normal}
+#big .bpair{grid-row:1/3;justify-content:flex-start;align-self:center;gap:0;width:auto}
+#big .bk{flex:0 0 auto;align-items:flex-start}
+#big .bk+.bk{border-left:1px solid var(--line);padding-left:40px;margin-left:40px}
+#big .bn{font-size:clamp(72px,8.6vw,132px);line-height:.95}
+#big .bl{font-size:17px;max-width:none;margin-top:8px;text-align:left}
+#big .bs{grid-column:2;font-size:16px;margin-top:10px;text-align:left}
+#big .mbox{grid-column:2;margin-top:4px}
+@media(max-width:900px){#big{grid-template-columns:1fr;text-align:center}#big .bpair{grid-row:auto;justify-content:center}#big .bk{align-items:center}#big .bl{text-align:center}#big .bs,#big .mbox{grid-column:1}#big .bs{text-align:center}#big .bk+.bk{padding-left:22px;margin-left:22px}#big .bn{font-size:clamp(54px,15vw,96px)}}
+
+.mrow #rngWrap[hidden]{display:none}
+@media(max-width:760px){.dash{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:900px){#big .bk{flex:1 1 0;min-width:0}#big .bk+.bk{padding-left:14px;margin-left:14px}#big .bl{font-size:13px}}
 </style>
 <div class="ov" id="ov" hidden><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" id="pop"></div></div>
 
