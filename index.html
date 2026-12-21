@@ -139,9 +139,8 @@ a{color:var(--acc)}
     <div class="ch" id="ch1"></div>
     <div class="big" id="big">
       <div class="bpair">
-        <div class="bk"><div class="bn b1" id="bigNow">6.8<small>%</small></div><div class="bl" id="bigNowL">GDP growth<br>this year, 2026-27</div></div>
-        <div class="bk"><div class="bn" id="bigNum">6.0<small>%</small></div><div class="bl" id="bigL">Average GDP growth<br>2026–2047</div></div>
-        <div class="bk"><div class="bn" id="bigGdp">$13.5<small>T</small></div><div class="bl" id="bigGdpL">Size of the economy<br>in 2047</div></div>
+        <div class="bk"><div class="bn b1" id="bigNow">6.8<small>%</small></div><div class="bl" id="bigNowL">GDP growth<br>this year, 2026-27</div><div class="bsz" id="szNow"></div></div>
+        <div class="bk"><div class="bn" id="bigNum">6.0<small>%</small></div><div class="bl" id="bigL">Average GDP growth<br>2026–2047</div><div class="bsz" id="szEnd"></div></div>
       </div>
       <div class="bs" id="bigSub">Status quo <b>6.0%</b></div>
       <div class="mbox" id="modeBox"></div>
@@ -278,8 +277,8 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 #big{order:-1;grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 48px;align-items:start;justify-content:stretch;text-align:left;border:0;border-bottom:1px solid var(--line);padding:6px 0 18px;container-type:normal}
 #big .bpair{grid-row:1/3;justify-content:flex-start;align-self:center;gap:0;width:auto}
 #big .bk{flex:0 0 auto;align-items:flex-start}
-#big .bk+.bk{border-left:1px solid var(--line);padding-left:30px;margin-left:30px}
-#big .bn{font-size:clamp(60px,6.6vw,112px);line-height:.95}
+#big .bk+.bk{border-left:1px solid var(--line);padding-left:40px;margin-left:40px}
+#big .bn{font-size:clamp(68px,8vw,128px);line-height:.95}.bsz{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:400 clamp(26px,2.6vw,40px)/1 "DM Serif Display",Georgia,serif;color:var(--ink);display:flex;flex-direction:column;gap:6px}.bsz b{font-weight:400}.bsz small{font-size:.55em}.bsz span{font:400 13px/1.2 "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}#big .bsz{align-self:stretch}
 #big .bl{font-size:17px;max-width:none;margin-top:8px;text-align:left}
 #big .bs{grid-column:2;font-size:16px;margin-top:10px;text-align:left}
 #big .mbox{grid-column:2;margin-top:4px}
@@ -670,12 +669,13 @@ function render(){
  $('bigNowL').innerHTML=ST?`${esc(SB[ST].n)} growth<br>this year, 2026-27`:'GDP growth<br>this year, 2026-27';
  $('bigNum').innerHTML=`${as.toFixed(1)}<small>%</small>`;
  const usd=x=>x>=1?`$${x.toFixed(1)}<small>T</small>`:`$${Math.round(x*1000)}<small>B</small>`,usdT=x=>x>=1?`$${x.toFixed(1)} trillion`:`$${Math.round(x*1000)} billion`;
- $('bigGdp').innerHTML=usd(scen.gdp[T]);
- $('bigGdpL').innerHTML=(ST?`${esc(SB[ST].n)} economy`:'Size of the economy')+'<br>in 2047';
- $('bigGdp').parentNode.title=`Real GDP in 2047, at 2025-26 prices and exchange rates. Today it is ${usdT(scen.gdp[0])}.`;
+ const eco=ST?`${esc(SB[ST].n)}\u2019s economy`:'Economy';
+ $('szNow').innerHTML=`<b>${usd(scen.gdp[1])}</b><span>${eco} this year</span>`;
+ $('szEnd').innerHTML=`<b>${usd(scen.gdp[T])}</b><span>${eco} in 2047</span>`;
+ $('szNow').title=$('szEnd').title='Real GDP at 2025-26 prices and exchange rates, so it shows real growth, not inflation.';
  $('big').classList.toggle('neg',dg<-.01);
  $('bigL').innerHTML=ST?`${esc(SB[ST].n)} average growth<br>2026\u20132047`:'Average GDP growth<br>2026\u20132047';
- $('bigSub').innerHTML=`The status quo gives <b>${g1b.toFixed(1)}%</b> this year, <b>${ab.toFixed(1)}%</b> on average and a <b>${usdT(base.gdp[T])}</b> economy by 2047. Today it is ${usdT(base.gdp[0])}. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span> ${dg>=0?'to':'from'} the average.`;
+ $('bigSub').innerHTML=`The status quo gives <b>${g1b.toFixed(1)}%</b> this year, <b>${ab.toFixed(1)}%</b> on average and a <b>${usdT(base.gdp[T])}</b> economy by 2047. Your reforms ${dg>=0?'add':'take away'} <span class="${cls(dg,.01)}">${Math.abs(dg).toFixed(1)} points</span> ${dg>=0?'to':'from'} the average.`;
  // mode box
  let mb='';
  if(mode==='s'&&!ST){
