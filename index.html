@@ -399,8 +399,9 @@ const MODES={
 
 const PRESETS={
  'Status quo':{},
- 'Viksit Bharat push':{land:70,labour:85,women:55,finance:70,capex:6.5,logi:6,power:80,cities:60,tariff:7,fdi:80,edu:5.5,rnd:1.2,dereg:80,courts:700,agri:60,tax:20.5,subs:30,priv:60,msme:60,svc:60,dpi:70,health:2.2},
- '1991-style liberalisation':{tariff:5,fdi:100,dereg:90,labour:90,land:70,priv:80,finance:80,agri:70,logi:7,svc:70},
+ 'Best case':{land:80,labour:90,women:58,finance:80,capex:6.8,logi:5.8,power:85,cities:70,tariff:6,fdi:90,edu:6,health:2.5,rnd:1.5,dereg:90,courts:500,agri:70,tax:21,subs:40,priv:70,msme:70,svc:75,dpi:80,impl:90,world:.5,oil:60,monsoon:.5},
+ 'Balanced':{land:50,labour:65,women:52,finance:55,capex:5.8,logi:6.8,power:50,cities:40,tariff:8,fdi:60,edu:5,health:2,rnd:1,dereg:60,courts:1000,agri:40,tax:20.5,subs:25,priv:40,msme:40,svc:45,dpi:55},
+ 'Worst case':{land:5,labour:15,women:40,finance:5,capex:4.2,logi:9,power:5,cities:5,tariff:14,fdi:15,edu:3.7,health:1.2,rnd:.6,dereg:10,courts:1500,agri:0,tax:18,priv:5,msme:5,svc:10,dpi:25,impl:50,world:-1,oil:110,monsoon:-.5},
  'Infrastructure first':{capex:7,logi:6,power:70,cities:60,tax:19.5},
  'Human capital first':{women:60,edu:6,health:2.5,rnd:1,labour:60,tax:20.5,subs:30},
  'Green growth':{power:90,cities:70,logi:6,rnd:1.5,capex:6,tax:19.8},
@@ -831,7 +832,7 @@ $('ov').addEventListener('click',async e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden)closePop()});
 $('preset').insertAdjacentHTML('beforeend',Object.keys(PRESETS).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join(''));
-$('preset').addEventListener('change',e=>{const k=e.target.value;if(!k)return;hist.push(JSON.stringify({v,stv}));const keep={};['impl','world','oil','monsoon','demo'].forEach(a=>keep[a]=v[a]);Object.assign(v,SQ,PRESETS[k],keep);render()});
+$('preset').addEventListener('change',e=>{const k=e.target.value;if(!k)return;hist.push(JSON.stringify({v,stv}));Object.assign(v,SQ,PRESETS[k]);render()});
 $('reset').addEventListener('click',()=>{hist.push(JSON.stringify({v,stv}));Object.assign(v,SQ);stv={};START={};render()});
 $('undo').addEventListener('click',()=>{const p=hist.pop();if(p){const o=JSON.parse(p);Object.assign(v,o.v);stv=o.stv||{};render()}});
 $('shareBtn').addEventListener('click',openShare);
