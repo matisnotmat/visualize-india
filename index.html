@@ -179,7 +179,13 @@ a{color:var(--acc)}
 .sv .c{font-weight:700;white-space:nowrap;text-transform:none;letter-spacing:0;font-size:14px}
 .hint{font-size:13.5px;color:var(--mut);padding:0 2px 4px}
 </style>
-<section class="wrap"><div class="panels" id="panels"></div><p class="hint" id="hiddenNote"></p></section>
+<section class="wrap simwrap"><div><div class="panels" id="panels"></div><p class="hint" id="hiddenNote"></p></div>
+<aside class="side" id="side" aria-label="Live results">
+ <div class="sd-h" id="sdH">Your scenario</div>
+ <div class="sd-r"><div class="sd-l">Growth this year</div><div class="sd-v" id="sdNow">6.8%</div><div class="sd-d" id="sdNowD"></div></div>
+ <div class="sd-r"><div class="sd-l">Average to 2047</div><div class="sd-v" id="sdAvg">6.0%</div><div class="sd-d" id="sdAvgD"></div></div>
+ <div class="sd-r"><div class="sd-l">Economy in 2047</div><div class="sd-v" id="sdGdp">$13.3T</div><div class="sd-d" id="sdGdpD"></div></div>
+</aside></section>
 </div>
 
 <style>
@@ -290,6 +296,22 @@ footer .wrap{padding-top:14px;padding-bottom:14px}
 
 @media(max-width:900px){#big .bn{font-size:clamp(30px,10vw,80px)}#big .bk+.bk{padding-left:10px;margin-left:10px}#big .bl{font-size:12px}}
 @media(max-width:600px){.mrow #rngWrap{flex-wrap:wrap}.mrow #rngSeg button{font-size:11.5px;padding-left:9px;padding-right:9px;letter-spacing:.04em}}
+
+.simwrap{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:0 26px;align-items:start}
+.side{position:sticky;top:78px;margin-top:10px;background:#fbf6ea;border:1px solid var(--line);border-top:3px solid #1F6F6B;padding:12px 14px 6px;box-shadow:0 2px 10px rgba(60,40,20,.08)}
+.sd-h{font:400 13px/1.2 "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:6px}
+.sd-r{padding:8px 0;border-top:1px solid var(--line)}
+.sd-l{font:400 12px/1.2 "DM Serif Display",Georgia,serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.sd-v{font:400 38px/1.05 "DM Serif Display",Georgia,serif;color:#1F6F6B;margin-top:3px;transition:background-color .6s}
+.sd-v.ng{color:#a2322b}.sd-v small{font-size:.55em}
+.sd-v.flash{background-color:rgba(217,178,124,.45)}
+.sd-d{font-size:12.5px;color:var(--mut);margin-top:2px}.sd-d b{font-weight:600}.sd-d .up{color:#2f7a3d}.sd-d .dn{color:#a2322b}
+@media(max-width:1100px){.simwrap{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;top:auto;left:0;right:0;bottom:0;margin:0;z-index:40;display:flex;align-items:stretch;gap:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));border:0;border-top:3px solid #1F6F6B;box-shadow:0 -2px 10px rgba(60,40,20,.15);transform:translateY(110%);transition:transform .25s}
+ .side.show{transform:none}
+ .sd-h{display:none}.sd-r{flex:1;border:0;padding:2px 6px;text-align:center}.sd-r+.sd-r{border-left:1px solid var(--line)}
+ .sd-l{font-size:10.5px}.sd-v{font-size:24px}.sd-d{font-size:11px}
+ body.sd-pad{padding-bottom:96px}.vsq{display:none}}
 </style>
 <div class="ov" id="ov" hidden><div class="pop" role="dialog" aria-modal="true" aria-labelledby="popT" id="pop"></div></div>
 
@@ -673,6 +695,13 @@ function render(){
  const eco=ST?`${esc(SB[ST].n)}\u2019s economy`:'Economy';
  $('szNow').innerHTML=`<b>${usd(scen.gdp[1])}</b><span>${eco} this year</span>`;
  $('szEnd').innerHTML=`<b>${usd(scen.gdp[T])}</b><span>${eco} in 2047</span>`;
+ {const fl=(id,h)=>{const e=$(id);if(e.dataset.h!==h){if(e.dataset.h!==undefined){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('flash'),600)}e.dataset.h=h;e.innerHTML=h}};
+  const dd=(d,u)=>Math.abs(d)<.05?'Same as status quo':`<b class="${d>0?'up':'dn'}">${d>0?'+':'\u2212'}${Math.abs(d).toFixed(1)}${u}</b><span class="vsq"> vs status quo</span>`;
+  fl('sdNow',`${g1.toFixed(1)}<small>%</small>`);fl('sdAvg',`${as.toFixed(1)}<small>%</small>`);fl('sdGdp',usd(scen.gdp[T]));
+  $('sdNow').classList.toggle('ng',g1<g1b-.05);$('sdAvg').classList.toggle('ng',as<ab-.05);$('sdGdp').classList.toggle('ng',scen.gdp[T]<base.gdp[T]*.995);
+  $('sdNowD').innerHTML=dd(g1-g1b,' pts');$('sdAvgD').innerHTML=dd(as-ab,' pts');
+  $('sdGdpD').innerHTML=Math.abs(scen.gdp[T]/base.gdp[T]-1)<.005?'Same as status quo':`Status quo ${usdT(base.gdp[T]).replace(' trillion','T').replace(' billion','B')}`;
+  $('sdH').textContent=ST?SB[ST].n:'Your scenario';}
  $('szNow').title=$('szEnd').title='Real GDP at 2025-26 prices and exchange rates, so it shows real growth, not inflation.';
  $('big').classList.toggle('neg',dg<-.01);
  $('bigL').innerHTML=ST?`${esc(SB[ST].n)} average growth<br>2026\u20132047`:'Average GDP growth<br>2026\u20132047';
@@ -1134,6 +1163,7 @@ $('cfReset').addEventListener('click',()=>{ov={};buildCf();render()});
 document.getElementById('brand').addEventListener('click',e=>{e.preventDefault();if(typeof goSim==='function')goSim();window.scrollTo({top:0,behavior:'smooth'})});
 function syncSeg(){document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));document.querySelectorAll('#rngSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===rng));$('rngWrap').hidden=mode!=='r';$('modeNote').textContent=MODES[mode].note}
 let page='sim';
+(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>{es.forEach(e=>{const sh=!e.isIntersecting&&e.boundingClientRect.top<0;$('side').classList.toggle('show',sh);document.body.classList.toggle('sd-pad',sh)})});addEventListener('load',()=>io.observe($('big')));if(document.readyState!=='loading')io.observe($('big'))})();
 function showPage(pg){page=pg;if(pg==='tradeoffs'&&res)setTimeout(render,0);$('pgSim').hidden=pg!=='sim';$('pgTrade').hidden=pg!=='tradeoffs';$('pgModel').hidden=pg!=='model';document.querySelectorAll('#pageNav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pg===pg));if(pg==='sim'&&res)charts.forEach((c,i)=>draw(i));scrollTo(0,0)}
 function route(){const h=location.hash.slice(1);if(h==='tradeoffs'||h==='model'){showPage(h);return}if(h.startsWith('s-')&&h!==encode()&&decode(h)){syncSeg();buildPanels();if(mode==='r')buildCf();render()}showPage('sim')}
 addEventListener('hashchange',route);
